@@ -1,0 +1,207 @@
+{
+  "dataset": "Amazon Reviews 2023 \u2014 Toys_and_Games",
+  "info_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023",
+  "primary_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Toys_and_Games.jsonl.gz",
+  "fallback_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/review_categories/Toys_and_Games.jsonl",
+  "download_source_used": "existing_local",
+  "raw_file": "Toys_and_Games.jsonl",
+  "raw_bytes": 7316094780,
+  "raw_gib": 6.8136,
+  "raw_gb": 7.3161,
+  "pyspark_version": "4.3.0",
+  "seed": 42,
+  "split_method": "pmod(xxhash64(user_id, asin, timestamp, 42), 10000) -> 70/15/15",
+  "label_mapping": {
+    "0": "Negative (1-2 stars)",
+    "1": "Neutral (3 stars)",
+    "2": "Positive (4-5 stars)"
+  },
+  "leakage_warning": "Exclude 'rating' from all model features in Step 2; fit IDF/scalers on train.parquet only.",
+  "raw_rows": 16260406,
+  "rows_after_filter": 16250191,
+  "dropped_by_filter": 10215,
+  "duplicates_removed": 173981,
+  "cleaned_rows": 16076210,
+  "total_rows_removed": 184196,
+  "retention_pct": 98.8672,
+  "raw_quality": {
+    "raw_rows": 16260406,
+    "null_rating": 0,
+    "invalid_rating": 0,
+    "empty_title": 0,
+    "empty_text": 25394,
+    "empty_raw_text": 3,
+    "empty_after_norm": 10212,
+    "null_or_empty_user_id": 0,
+    "null_or_empty_asin": 0,
+    "null_parent_asin": 0,
+    "invalid_timestamp": 0,
+    "null_helpful_vote": 0,
+    "negative_helpful_vote": 3,
+    "null_verified_purchase": 0,
+    "rows_after_filter": 16250191,
+    "raw_rating_1": 1631131,
+    "raw_rating_2": 767908,
+    "raw_rating_3": 1103648,
+    "raw_rating_4": 1797010,
+    "raw_rating_5": 10960709
+  },
+  "date_range_utc": {
+    "min_review_timestamp": "1998-10-18T11:01:50",
+    "max_review_timestamp": "2023-09-13T09:18:35.517000"
+  },
+  "numeric_summary": {
+    "word_count": {
+      "min": 1,
+      "mean": 35.564,
+      "stddev": 47.58,
+      "max": 5563
+    },
+    "char_len": {
+      "min": 1,
+      "mean": 182.948,
+      "stddev": 246.238,
+      "max": 29184
+    },
+    "helpful_vote": {
+      "min": 0,
+      "mean": 0.8347,
+      "stddev": 8.4616,
+      "max": 6717
+    },
+    "num_images": {
+      "mean": 0.1229,
+      "max": 83,
+      "has_images_pct": 6.8951
+    },
+    "verified_purchase_pct": 91.3748
+  },
+  "splits": {
+    "train": {
+      "rows": 11252826,
+      "class_counts": {
+        "0": 1657898,
+        "1": 764108,
+        "2": 8830820
+      },
+      "class_pct": {
+        "0": 14.7332,
+        "1": 6.7904,
+        "2": 78.4765
+      },
+      "size_mb": 3226.28,
+      "share_pct": 69.9968
+    },
+    "val": {
+      "rows": 2409744,
+      "class_counts": {
+        "0": 355297,
+        "1": 163533,
+        "2": 1890914
+      },
+      "class_pct": {
+        "0": 14.7442,
+        "1": 6.7863,
+        "2": 78.4695
+      },
+      "size_mb": 691.48,
+      "share_pct": 14.9895
+    },
+    "test": {
+      "rows": 2413640,
+      "class_counts": {
+        "0": 355385,
+        "1": 164173,
+        "2": 1894082
+      },
+      "class_pct": {
+        "0": 14.724,
+        "1": 6.8019,
+        "2": 78.4741
+      },
+      "size_mb": 692.85,
+      "share_pct": 15.0137
+    }
+  },
+  "disjoint_verified": true,
+  "eda_sample_rows": 150227,
+  "eda_sample_size_mb": 43.42,
+  "final_schema": [
+    {
+      "name": "user_id",
+      "type": "string"
+    },
+    {
+      "name": "asin",
+      "type": "string"
+    },
+    {
+      "name": "parent_asin",
+      "type": "string"
+    },
+    {
+      "name": "timestamp",
+      "type": "bigint"
+    },
+    {
+      "name": "rating",
+      "type": "double"
+    },
+    {
+      "name": "sentiment_label",
+      "type": "int"
+    },
+    {
+      "name": "raw_text",
+      "type": "string"
+    },
+    {
+      "name": "review_text",
+      "type": "string"
+    },
+    {
+      "name": "review_timestamp",
+      "type": "timestamp"
+    },
+    {
+      "name": "review_year",
+      "type": "int"
+    },
+    {
+      "name": "review_month",
+      "type": "int"
+    },
+    {
+      "name": "char_len",
+      "type": "int"
+    },
+    {
+      "name": "word_count",
+      "type": "int"
+    },
+    {
+      "name": "word_count_log",
+      "type": "double"
+    },
+    {
+      "name": "helpful_vote",
+      "type": "bigint"
+    },
+    {
+      "name": "helpful_vote_log",
+      "type": "double"
+    },
+    {
+      "name": "verified_purchase",
+      "type": "boolean"
+    },
+    {
+      "name": "num_images",
+      "type": "int"
+    },
+    {
+      "name": "has_images",
+      "type": "boolean"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Local-only team planning doc
+TASK_ASSIGNMENT.md
+
+# Large raw & processed datasets (>100 MB GitHub limit)
+data/
+*.jsonl
+*.jsonl.gz
+*.parquet
+/*.csv
+results_step1.zip
+
+# macOS, Python, Jupyter & Spark local artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+spark-warehouse/
+metastore_db/
+derby.log

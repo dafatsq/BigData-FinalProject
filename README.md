@@ -6,11 +6,11 @@
 - **Topic:** Penerapan AI untuk Big Data (Case Study #1 — *Analisis Sentimen Pelanggan*)
 
 ### Team Members
-| Name | NIM | Sequential Step |
-| :--- | :--- | :--- |
-| **Maliki Kadafa Tsaqif** | `103012340185` | Step 1 — Data Ingestion, Big Data Setup & Preprocessing |
-| **Muhammad Zayyad Azizan** | `103012340211` | Step 2 — AI Modeling, Hyperparameter Tuning & Evaluation |
-| **Farrel Immanuel Pasaribu** | `103012340215` | Step 3 — Full EDA, Visualizations & Interpretation |
+| Name | NIM |
+| :--- | :--- |
+| **Maliki Kadafa Tsaqif** | `103012340185` |
+| **Muhammad Zayyad Azizan** | `103012340211` |
+| **Farrel Immanuel Pasaribu** | `103012340215` |
 
 ---
 
@@ -23,10 +23,10 @@
   - `1.0–2.0` → `0` (Negative)
   - `3.0` → `1` (Neutral)
   - `4.0–5.0` → `2` (Positive)
-  - **Leakage rule:** `rating` is retained in exported Parquet files for Step 3 EDA only and **must be excluded** from all model features in Step 2.
+  - **Leakage rule:** `rating` is retained in exported Parquet files for exploratory analysis only and **must be excluded** from all model features during training and evaluation.
 - **Evaluation Metrics:** **Macro F1-Score** (primary), Weighted F1-Score, Accuracy, Per-class Precision / Recall / F1, and 3×3 Confusion Matrix.
 
-### Verified Step 1 Dataset Summary (`PySpark 4.3.0`, see `results/data_summary.json`)
+### Verified Dataset Summary (`PySpark 4.3.0`, see `results/data_summary.json`)
 - **Raw JSONL (`Toys_and_Games.jsonl`):** `6.81 GiB` (`7,316,094,780 bytes`) · **16,260,406** rows · **10** columns
 - **Removed:** **10,215** empty/punctuation-only reviews (`3` empty raw text + `10,212` empty after normalization) + **173,981** exact `(user_id, asin, timestamp)` duplicates (**184,196** total removed; `3` negative `helpful_vote` values clamped to `0`)
 - **Cleaned total:** **16,076,210** rows (**98.87%** retained) · **19** columns · UTC date range `1998-10-18` to `2023-09-13`
@@ -46,9 +46,9 @@
 ├── README.md
 ├── Final Project.pdf
 ├── notebooks/
-│   └── 01_preprocessing.ipynb        # Step 1 (Maliki) — ingestion, cleaning, splitting
+│   └── 01_preprocessing.ipynb        # Data ingestion, cleaning, and splitting
 ├── results/                          # Tracked small summary JSON/CSV outputs
-├── figures/                          # Tracked visualization outputs (Step 3)
+├── figures/                          # Tracked visualization outputs
 └── data/                             # Gitignored local raw JSONL & Parquet splits
 ```
 
@@ -63,9 +63,9 @@
   source .venv/bin/activate
   pip install pyspark ipykernel nbclient nbformat
   ```
-- **Google Colab alternative:** Upload or open the notebook with **Runtime → Change runtime type → Python 3, Hardware accelerator: `CPU`** (no GPU needed for Step 1).
+- **Google Colab alternative:** Upload or open the notebook with **Runtime → Change runtime type → Python 3, Hardware accelerator: `CPU`** (no GPU needed for preprocessing).
 
-### Step 1 — Data Ingestion & Preprocessing (`notebooks/01_preprocessing.ipynb`)
+### Data Ingestion & Preprocessing (`notebooks/01_preprocessing.ipynb`)
 1. **Local:** Run via VS Code / JupyterLab using the `.venv` kernel, or from the repo root:
    ```bash
    .venv/bin/jupyter execute --inplace --timeout=-1 notebooks/01_preprocessing.ipynb
@@ -83,10 +83,10 @@
      - `results/eda_monthly_sentiment.csv`
      - `results/eda_behavior_summary.csv`
 3. Commit and push the executed notebook and `results/` files (`.venv/` and `data/` are gitignored). *(Set `DELETE_RAW_AFTER_EXPORT = True` in Section 0 if you want to delete the 6.81 GiB raw JSONL after Parquet export.)*
-4. **For Step 2 (Azizan):** Either re-run `notebooks/01_preprocessing.ipynb` (fully deterministic with `seed=42`; ~9 min on a 10-core/24 GB machine once the file is downloaded) or download the shared `data/*.parquet` folder (`~4.54 GiB` total) from Google Drive if provided by Maliki.
+4. **Reusing the Parquet splits:** Downstream modeling and visualization notebooks read directly from `data/*.parquet` (`~4.54 GiB` total). Re-running `notebooks/01_preprocessing.ipynb` reproduces the exact same splits (`seed=42`; ~9 min on a 10-core/24 GB machine once the file is downloaded).
 
-### Step 2 — AI Modeling & Evaluation
-*(To be documented by Azizan upon completing `notebooks/02_modeling.ipynb`.)*
+### AI Modeling & Evaluation
+*(In progress — `notebooks/02_modeling.ipynb`.)*
 
-### Step 3 — EDA, Visualizations & Interpretation
-*(To be documented by Farrel upon completing `notebooks/03_eda_visualization.ipynb`.)*
+### EDA, Visualizations & Interpretation
+*(In progress — `notebooks/03_eda_visualization.ipynb`.)*

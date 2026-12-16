@@ -16,7 +16,7 @@
     "1": "Neutral (3 stars)",
     "2": "Positive (4-5 stars)"
   },
-  "leakage_warning": "Exclude 'rating' from all model features in Step 2; fit IDF/scalers on train.parquet only.",
+  "leakage_warning": "Exclude 'rating' from all model features during modeling; fit IDF/scalers on train.parquet only.",
   "raw_rows": 16260406,
   "rows_after_filter": 16250191,
   "dropped_by_filter": 10215,

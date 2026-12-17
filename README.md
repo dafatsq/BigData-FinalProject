@@ -46,7 +46,9 @@
 ├── README.md
 ├── Final Project.pdf
 ├── notebooks/
-│   └── 01_preprocessing.ipynb        # Data ingestion, cleaning, and splitting
+│   ├── 01_preprocessing.ipynb        # Data ingestion, cleaning, and splitting
+│   └── 02_modeling.ipynb             # Modeling, tuning, and evaluation
+├── src/                              # Spark helpers (Windows support)
 ├── results/                          # Tracked small summary JSON/CSV outputs
 ├── figures/                          # Tracked visualization outputs
 └── data/                             # Gitignored local raw JSONL & Parquet splits
@@ -85,8 +87,33 @@
 3. Commit and push the executed notebook and `results/` files (`.venv/` and `data/` are gitignored). *(Set `DELETE_RAW_AFTER_EXPORT = True` in Section 0 if you want to delete the 6.81 GiB raw JSONL after Parquet export.)*
 4. **Reusing the Parquet splits:** Downstream modeling and visualization notebooks read directly from `data/*.parquet` (`~4.54 GiB` total). Re-running `notebooks/01_preprocessing.ipynb` reproduces the exact same splits (`seed=42`; ~9 min on a 10-core/24 GB machine once the file is downloaded).
 
-### AI Modeling & Evaluation
-*(In progress — `notebooks/02_modeling.ipynb`.)*
+### AI Modeling & Evaluation (`notebooks/02_modeling.ipynb`)
+
+**Best model: DistilBERT**, Macro F1 `0.781` on a fixed 50,000-review test subset (tuned Logistic Regression
+`0.756`, baseline `0.735`). Full comparison, algorithm rationale and limitations: [`results/model_notes.md`](results/model_notes.md).
+
+**Requirements:** the Step 1 splits in `data/`, about 24 GB RAM (the Spark driver takes 11 GB), about 30 GB free
+disk, and an NVIDIA GPU for DistilBERT (tested on an RTX 2050, 4 GB; without a GPU that part is impractically slow).
+A full run takes roughly 4 hours on a 12-thread laptop.
+
+```bash
+pip install pyspark==4.1.1 pandas pyarrow numpy scikit-learn ipykernel nbclient nbformat transformers==5.27.1 accelerate
+pip install torch --index-url https://download.pytorch.org/whl/cu126   # CUDA build; check torch.cuda.is_available()
+jupyter execute --inplace --timeout=-1 notebooks/02_modeling.ipynb
+```
+
+If `torch.cuda.is_available()` is `False`, add `--force-reinstall --no-deps` to the second command.
+Google Colab has not been tested. A free runtime has less RAM than the notebook's Spark settings assume.
+
+- After an interrupted run, set the environment variable `REUSE=1` to reuse finished grid points and final MLlib models.
+- `SMOKE=1` runs everything on a tiny fraction for debugging; its outputs go to `data/`, not `results/`.
+
+**Outputs in `results/`:** `metrics_summary.csv`, `per_class_metrics.csv`, `confusion_matrix.csv`,
+`tuning_results.csv`, `predictions_sample.csv`, `model_notes.md`.
+
+**Windows note:** the Step 1 notebook's Spark writes need Hadoop native binaries on Windows. To rebuild the
+splits without them, put `Toys_and_Games.jsonl` in `data/` and run `python src/regenerate_splits.py`. It runs
+Step 1's own cleaning code and checks the class counts against `results/data_summary.json`.
 
 ### EDA, Visualizations & Interpretation
 *(In progress — `notebooks/03_eda_visualization.ipynb`.)*

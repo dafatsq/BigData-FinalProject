@@ -47,8 +47,9 @@
 ├── Final Project.pdf
 ├── notebooks/
 │   ├── 01_preprocessing.ipynb        # Data ingestion, cleaning, and splitting
-│   └── 02_modeling.ipynb             # Modeling, tuning, and evaluation
-├── src/                              # Spark helpers (Windows support)
+│   ├── 02_modeling.ipynb             # Modeling, tuning, and evaluation
+│   └── 03_eda_visualization.ipynb    # EDA, charts, and interpretation
+├── src/                              # Spark helpers (Windows support) and EDA sample builder
 ├── results/                          # Tracked small summary JSON/CSV outputs
 ├── figures/                          # Tracked visualization outputs
 └── data/                             # Gitignored local raw JSONL & Parquet splits
@@ -115,5 +116,22 @@ Google Colab has not been tested. A free runtime has less RAM than the notebook'
 splits without them, put `Toys_and_Games.jsonl` in `data/` and run `python src/regenerate_splits.py`. It runs
 Step 1's own cleaning code and checks the class counts against `results/data_summary.json`.
 
-### EDA, Visualizations & Interpretation
-*(In progress — `notebooks/03_eda_visualization.ipynb`.)*
+### EDA, Visualizations & Interpretation (`notebooks/03_eda_visualization.ipynb`)
+
+Creates the 14 charts in `figures/`. The written conclusions are in [`results/insights.md`](results/insights.md).
+
+**Requirements:** Python 3.11+ and the tracked files in `results/`. Spark, Java and a GPU are not needed.
+
+```bash
+pip install pandas pyarrow numpy matplotlib scikit-learn orjson ipykernel nbclient nbformat
+jupyter execute --inplace --timeout=-1 notebooks/03_eda_visualization.ipynb
+```
+
+- The notebook reads `data/eda_sample.parquet`. If it is missing, the notebook runs `src/build_eda_sample.py`, which
+  downloads the 1.82 GiB compressed dataset (needs about 2 GB of free disk) and builds the sample in a few minutes
+  after the download.
+- That script draws a different random ~150k reviews than Step 1 does, from the same cleaned population. With
+  Step 1's own sample, charts 6, 7, 8, 9 and 14 will show slightly different numbers. The committed charts use the script's
+  sample.
+
+**Outputs:** `figures/*.png`, plus `eda_top_terms.csv`, `error_examples.csv` and `star_title_check.csv` in `results/`.

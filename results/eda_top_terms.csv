@@ -1,0 +1,91 @@
+sentiment,kind,term,share,lift
+Negative,word,like,0.122,
+Negative,word,disappointed,0.1168,
+Negative,word,money,0.1163,
+Negative,word,product,0.1111,
+Negative,word,buy,0.1005,
+Negative,word,quality,0.0979,
+Negative,word,work,0.0942,
+Negative,word,bought,0.0813,
+Negative,word,made,0.081,
+Negative,word,time,0.0805,
+Negative,word,box,0.0779,
+Negative,word,small,0.0762,
+Negative,word,use,0.0762,
+Negative,word,pieces,0.073,
+Negative,word,good,0.0725,
+Neutral,word,like,0.1551,
+Neutral,word,good,0.1468,
+Neutral,word,great,0.1326,
+Neutral,word,little,0.1143,
+Neutral,word,cute,0.1033,
+Neutral,word,small,0.0958,
+Neutral,word,old,0.0932,
+Neutral,word,quality,0.0907,
+Neutral,word,well,0.0894,
+Neutral,word,fun,0.0868,
+Neutral,word,kids,0.0837,
+Neutral,word,time,0.0767,
+Neutral,word,use,0.0749,
+Neutral,word,pieces,0.0745,
+Neutral,word,year,0.0735,
+Positive,word,great,0.313,
+Positive,word,love,0.1653,
+Positive,word,loves,0.1462,
+Positive,word,fun,0.144,
+Positive,word,good,0.1383,
+Positive,word,old,0.1255,
+Positive,word,kids,0.1011,
+Positive,word,loved,0.1006,
+Positive,word,gift,0.1002,
+Positive,word,little,0.0999,
+Positive,word,year,0.0986,
+Positive,word,perfect,0.0969,
+Positive,word,well,0.094,
+Positive,word,like,0.09,
+Positive,word,cute,0.09,
+Negative,bigram,waste money,0.0559,95.7412
+Negative,bigram,dont waste,0.0257,51.3123
+Negative,bigram,not buy,0.0352,41.8781
+Negative,bigram,dont buy,0.0272,40.1959
+Negative,bigram,poor quality,0.0294,37.7097
+Negative,bigram,not recommend,0.0252,25.6265
+Negative,bigram,not worth,0.0589,24.1515
+Negative,bigram,stopped working,0.0169,21.2565
+Negative,bigram,poorly made,0.0093,18.6177
+Negative,bigram,save money,0.0089,17.8004
+Negative,bigram,broke within,0.0088,17.6187
+Negative,bigram,not work,0.0289,17.4031
+Negative,bigram,broke first,0.0082,16.4381
+Negative,bigram,fell apart,0.008,16.0748
+Negative,bigram,doesnt work,0.0198,15.8199
+Neutral,bigram,little disappointed,0.0057,8.76
+Neutral,bigram,not great,0.0174,7.3718
+Neutral,bigram,cute not,0.0069,6.2881
+Neutral,bigram,not bad,0.0138,5.8196
+Neutral,bigram,smaller thought,0.0084,5.5233
+Neutral,bigram,not sturdy,0.0081,5.3307
+Neutral,bigram,not best,0.0072,5.253
+Neutral,bigram,not durable,0.0085,5.0031
+Neutral,bigram,missing piece,0.0058,4.8557
+Neutral,bigram,smaller expected,0.0161,4.8163
+Neutral,bigram,not enough,0.0053,4.5255
+Neutral,bigram,not expected,0.0069,4.3931
+Neutral,bigram,toy not,0.0062,3.7811
+Neutral,bigram,better quality,0.0063,3.4495
+Neutral,bigram,not good,0.0168,3.431
+Positive,bigram,highly recommend,0.0153,17.5602
+Positive,bigram,great buy,0.0083,16.5885
+Positive,bigram,perfect size,0.0083,16.5716
+Positive,bigram,perfect gift,0.0074,14.7265
+Positive,bigram,great gift,0.024,14.5665
+Positive,bigram,definitely recommend,0.007,13.931
+Positive,bigram,great value,0.0091,12.7459
+Positive,bigram,cant wait,0.0057,11.4765
+Positive,bigram,granddaughter loves,0.0104,10.8202
+Positive,bigram,love love,0.0054,10.7825
+Positive,bigram,great price,0.0122,9.8173
+Positive,bigram,granddaughter loved,0.0062,9.1356
+Positive,bigram,grandson loves,0.014,8.0837
+Positive,bigram,great game,0.0092,8.0042
+Positive,bigram,great product,0.0226,8.0013

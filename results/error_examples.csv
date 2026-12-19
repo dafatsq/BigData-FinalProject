@@ -1,8 +1,8 @@
 true,predicted,confidence,raw_text,likely_reason
-Negative,Positive,0.9955,Nice! The geniuses put a shipping label directly on the product and it won't come off completely. Nice!,Sarcasm: “Nice!” is meant ironically
-Negative,Positive,0.9994,Awesome drone! works great! Excellent customer service!,Text and rating disagree: praise with a 1–2 star rating
-Neutral,Positive,0.9989,Easy LEGO set We bought several sets of legos for a LEGO club at school ages 6-10. This set is very easy for our younger kids and helps them practice step by step instructions.,Text and rating disagree: nothing critical in a 3-star review
-Neutral,Negative,0.9966,"Crap!! I'm so disappointed in this, very cheap made, the top is crazy flimsy, the only two good things about it is it smells good (Cedar) and it's made in the USA",Text and rating disagree: harsh wording in a 3-star review
-Positive,Negative,0.9928,"One Star A freind of mine has this set, great tools fit nice in your hand, strong, nice to work with. Fits in places most tools wouldnt.",Misleading title: “One Star” on a 4–5 star review
-Positive,Neutral,0.871,"They're okay They're not wonderful, and you can find reasons to dislike them. But for people with arthritic hands or other maladies, they will do the trick. You just have to get used to them.",Mixed opinion: lukewarm wording in a 4–5 star review
-Negative,Neutral,0.8532,"Pretty Small I got these to use for the Left-Right-Center game to use with kids, they are smaller than I had hoped for. Maybe a description of the actual size would be helpful as I see that is the complaint from others.",Mild wording: a polite complaint in a 1–2 star review
+Negative,Positive,0.9979,Awesome drone! works great! Excellent customer service!,Text and rating disagree: pure praise with a 1–2 star rating
+Negative,Positive,0.9962,Giant! This watch was giant on my 5 year old.,Domain ambiguity: “Giant!” read as enthusiasm rather than oversized complaint
+Neutral,Positive,0.9975,Easy LEGO set We bought several sets of legos for a LEGO club at school ages 6-10. This set is very easy for our younger kids and helps them practice step by step instructions.,Text and rating disagree: nothing critical in a 3-star review
+Neutral,Negative,0.9928,"Crap!! I'm so disappointed in this, very cheap made, the top is crazy flimsy, the only two good things about it is it smells good (Cedar) and it's made in the USA",Text and rating disagree: harsh wording in a 3-star review
+Positive,Negative,0.993,Defective Dino Dino arrived in undamaged box however didnt work-bought new batteries and still defective! Super disappointed!,Text and rating disagree: defective-product complaint with a 4–5 star rating
+Positive,Neutral,0.909,"It's okay Not as soft as I'd hoped and is a bit stiff. My toddler likes it well enough, but it's not something she cuddles with.",Mixed opinion: lukewarm wording in a 4–5 star review
+Negative,Neutral,0.9074,"A little flimsy I bought it as a gift and so haven't tested it yet for performance. I was a little disappointed at the quality. It looks like a cheap plastic toy, and does not look like it will survive long.",Mild wording: hedged complaint in a 1–2 star review

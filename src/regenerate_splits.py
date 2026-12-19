@@ -1,7 +1,7 @@
-"""Regenerate data/*.parquet on Windows by running the Step 1 notebook's own code.
+"""Regenerate data/*.parquet on Windows by running notebooks/01_preprocessing.ipynb.
 
 Only Spark's Parquet writes and directory reads are swapped for `spark_env` helpers; cleaning and
-splitting logic are untouched. Step 1's tracked files in results/ are not overwritten.
+splitting logic are untouched. Tracked files in results/ are not overwritten.
 Run from the repo root:  python src/regenerate_splits.py
 """
 import json
@@ -25,7 +25,7 @@ PATCHES = {
     # Fewer parallel tasks, and retry a task whose Python worker drops (seen on Windows).
     '.master("local[*]")': '.master("local[6,4]")',
     'RESULTS_DIR = PROJECT_ROOT / "results"':
-        'RESULTS_DIR = PROJECT_ROOT / "data" / "step1_results"',
+        'RESULTS_DIR = PROJECT_ROOT / "data" / "preprocessing_results"',
 }
 
 spark_env.configure()
@@ -42,12 +42,12 @@ for index, cell in enumerate(cells):
             source = source.replace(old, new)
             applied.add(old)
     print(f"--- cell {index}", flush=True)
-    exec(compile(source, f"step1_cell_{index}", "exec"), namespace)
+    exec(compile(source, f"preprocessing_cell_{index}", "exec"), namespace)
     sys.stdout.flush()
-assert len(applied) == len(PATCHES), "Step 1 notebook changed; update PATCHES."
+assert len(applied) == len(PATCHES), "01_preprocessing.ipynb changed; update PATCHES."
 
 tracked = json.loads((ROOT / "results" / "data_summary.json").read_text(encoding="utf-8"))
-fresh = json.loads((ROOT / "data" / "step1_results" / "data_summary.json").read_text(encoding="utf-8"))
+fresh = json.loads((ROOT / "data" / "preprocessing_results" / "data_summary.json").read_text(encoding="utf-8"))
 for split in ("train", "val", "test"):
     expected, got = tracked["splits"][split], fresh["splits"][split]
     assert expected["class_counts"] == got["class_counts"], (split, expected, got)

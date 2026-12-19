@@ -1,13 +1,13 @@
 """Build data/eda_sample.parquet without Spark or Java.
 
-Streams the compressed raw file once, applies Step 1's cleaning rules
+Streams the compressed raw file once, applies the preprocessing cleaning rules
 (notebooks/01_preprocessing.ipynb) and keeps a ~150k-row random sample with the
 same 19 columns. Needs about 2 GB of disk and little memory.
 
 Rows are chosen by hashing (user_id, asin, timestamp), so the sample is the same
 on every machine and all copies of a duplicated review land in it together, which
 makes de-duplicating the sample equivalent to de-duplicating the full data first.
-The rows differ from the sample Step 1 draws with Spark's sampleBy; both are
+The rows differ from the sample drawn with Spark's sampleBy; both are
 ~0.93% random samples of the same cleaned population.
 
 Usage (from the repo root):  python src/build_eda_sample.py [--force]
@@ -41,6 +41,7 @@ CUTOFF = int(HASH_SPACE * TARGET_ROWS / SUMMARY["cleaned_rows"])
 ENTITIES = [("&nbsp;", " "), ("&amp;", "&"), ("&quot;", '"'), ("&#34;", '"'),
             ("&#39;", "'"), ("&apos;", "'"), ("&lt;", "<"), ("&gt;", ">")]
 # re.ASCII matches Java's default \s and \S, which Spark uses.
+STAR_TITLE = re.compile(r"^\s*(?:one|two|three|four|five|[1-5])\s*stars?[.!\s]*$", re.I | re.ASCII)
 TAG = re.compile(r"<[^>]+>")
 URL = re.compile(r"https?://\S+|www\.\S+", re.ASCII)
 SPACE = re.compile(r"\s+", re.ASCII)
@@ -48,8 +49,11 @@ NON_ALNUM = re.compile(r"[^a-z0-9\s]", re.ASCII)
 
 
 def clean_text(title, text):
-    """Return (raw_text, review_text), mirroring build_text_columns in Step 1."""
-    raw = f"{(title or '').strip(' ')} {(text or '').strip(' ')}"
+    """Return (raw_text, review_text), mirroring build_text_columns in 01_preprocessing.ipynb."""
+    t_str = (title or "").strip(" ")
+    if STAR_TITLE.match(t_str):
+        t_str = ""
+    raw = f"{t_str} {(text or '').strip(' ')}"
     raw = URL.sub(" ", TAG.sub(" ", raw))
     for entity, repl in ENTITIES:
         raw = raw.replace(entity, repl)
@@ -90,7 +94,7 @@ def main():
                 rows[key] = (*key, r["parent_asin"], r["rating"], raw, norm, r["helpful_vote"],
                              r["verified_purchase"], len(r["images"] or []))
 
-    # The whole raw file was read, so its counts must equal the ones Step 1 recorded.
+    # The whole raw file was read, so its counts must equal the ones recorded in data_summary.json.
     quality = SUMMARY["raw_quality"]
     assert raw_rows == quality["raw_rows"], (raw_rows, quality["raw_rows"])
     for star, n in ratings.items():

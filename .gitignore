@@ -1,4 +1,4 @@
-# Local-only team planning doc
+# Local notes
 TASK_ASSIGNMENT.md
 
 # Large raw & processed datasets (>100 MB GitHub limit)
@@ -7,7 +7,7 @@ data/
 *.jsonl.gz
 *.parquet
 /*.csv
-results_step1.zip
+results_preprocessing.zip
 
 # macOS, Python, Jupyter & Spark local artifacts
 .DS_Store

@@ -16,22 +16,27 @@
     "1": "Neutral (3 stars)",
     "2": "Positive (4-5 stars)"
   },
-  "leakage_warning": "Exclude 'rating' from all model features during modeling; fit IDF/scalers on train.parquet only.",
+  "leakage_warning": "Exclude 'rating' from all model features during modeling; fit IDF/scalers on train.parquet only. Rating-only star-count titles are stripped before joining title and text.",
+  "star_title_regex": "(?i)^\\s*(one|two|three|four|five|[1-5])\\s*stars?[.!\\s]*$",
+  "star_titles_stripped": 1896699,
+  "star_titles_empty_body": 1613,
   "raw_rows": 16260406,
-  "rows_after_filter": 16250191,
-  "dropped_by_filter": 10215,
-  "duplicates_removed": 173981,
-  "cleaned_rows": 16076210,
-  "total_rows_removed": 184196,
-  "retention_pct": 98.8672,
+  "rows_after_filter": 16243697,
+  "dropped_by_filter": 16709,
+  "duplicates_removed": 173899,
+  "cleaned_rows": 16069798,
+  "total_rows_removed": 190608,
+  "retention_pct": 98.8278,
   "raw_quality": {
     "raw_rows": 16260406,
     "null_rating": 0,
     "invalid_rating": 0,
     "empty_title": 0,
+    "star_titles_stripped": 1896699,
+    "star_titles_empty_body": 1613,
     "empty_text": 25394,
-    "empty_raw_text": 3,
-    "empty_after_norm": 10212,
+    "empty_raw_text": 1616,
+    "empty_after_norm": 15093,
     "null_or_empty_user_id": 0,
     "null_or_empty_asin": 0,
     "null_parent_asin": 0,
@@ -39,7 +44,7 @@
     "null_helpful_vote": 0,
     "negative_helpful_vote": 3,
     "null_verified_purchase": 0,
-    "rows_after_filter": 16250191,
+    "rows_after_filter": 16243697,
     "raw_rating_1": 1631131,
     "raw_rating_2": 767908,
     "raw_rating_3": 1103648,
@@ -53,79 +58,79 @@
   "numeric_summary": {
     "word_count": {
       "min": 1,
-      "mean": 35.564,
-      "stddev": 47.58,
+      "mean": 35.345,
+      "stddev": 47.72,
       "max": 5563
     },
     "char_len": {
       "min": 1,
-      "mean": 182.948,
-      "stddev": 246.238,
+      "mean": 181.746,
+      "stddev": 246.993,
       "max": 29184
     },
     "helpful_vote": {
       "min": 0,
-      "mean": 0.8347,
-      "stddev": 8.4616,
+      "mean": 0.8348,
+      "stddev": 8.4629,
       "max": 6717
     },
     "num_images": {
-      "mean": 0.1229,
+      "mean": 0.1228,
       "max": 83,
-      "has_images_pct": 6.8951
+      "has_images_pct": 6.8878
     },
-    "verified_purchase_pct": 91.3748
+    "verified_purchase_pct": 91.3735
   },
   "splits": {
     "train": {
-      "rows": 11252826,
+      "rows": 11248351,
       "class_counts": {
-        "0": 1657898,
-        "1": 764108,
-        "2": 8830820
+        "0": 1657765,
+        "1": 763993,
+        "2": 8826593
       },
       "class_pct": {
-        "0": 14.7332,
-        "1": 6.7904,
-        "2": 78.4765
+        "0": 14.7378,
+        "1": 6.792,
+        "2": 78.4701
       },
-      "size_mb": 3226.28,
+      "size_mb": 3215.69,
       "share_pct": 69.9968
     },
     "val": {
-      "rows": 2409744,
+      "rows": 2408765,
       "class_counts": {
-        "0": 355297,
-        "1": 163533,
-        "2": 1890914
+        "0": 355279,
+        "1": 163511,
+        "2": 1889975
       },
       "class_pct": {
-        "0": 14.7442,
-        "1": 6.7863,
-        "2": 78.4695
+        "0": 14.7494,
+        "1": 6.7882,
+        "2": 78.4624
       },
-      "size_mb": 691.48,
-      "share_pct": 14.9895
+      "size_mb": 689.2,
+      "share_pct": 14.9894
     },
     "test": {
-      "rows": 2413640,
+      "rows": 2412682,
       "class_counts": {
-        "0": 355385,
-        "1": 164173,
-        "2": 1894082
+        "0": 355360,
+        "1": 164147,
+        "2": 1893175
       },
       "class_pct": {
-        "0": 14.724,
-        "1": 6.8019,
-        "2": 78.4741
+        "0": 14.7288,
+        "1": 6.8035,
+        "2": 78.4677
       },
-      "size_mb": 692.85,
-      "share_pct": 15.0137
+      "size_mb": 690.59,
+      "share_pct": 15.0138
     }
   },
   "disjoint_verified": true,
-  "eda_sample_rows": 150227,
-  "eda_sample_size_mb": 43.42,
+  "eda_sample_rows": 150192,
+  "eda_sample_size_mb": 43.17,
   "final_schema": [
     {
       "name": "user_id",
